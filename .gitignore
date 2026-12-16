@@ -1,0 +1,12 @@
+# Browser session & LinkedIn cookies (never commit!)
+.edge-profile/
+
+# Python / uv artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
