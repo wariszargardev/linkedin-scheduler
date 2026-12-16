@@ -20,10 +20,14 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import random
 import re
+import socket
+import subprocess
 import sys
 import time
+import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -225,28 +229,70 @@ def assign_slots(
     return assigned
 
 
-def launch_browser(playwright, headless: bool, browser: str = "chrome"):
-    PROFILE_DIR.mkdir(parents=True, exist_ok=True)
-    channels = (
-        ("chrome", "msedge", None)
+def find_browser_exe(browser: str) -> tuple[str, Path]:
+    local_app = Path(os.environ.get("LOCALAPPDATA", ""))
+    chrome_candidates = [
+        Path("C:/Program Files/Google/Chrome/Application/chrome.exe"),
+        Path("C:/Program Files (x86)/Google/Chrome/Application/chrome.exe"),
+        local_app / "Google/Chrome/Application/chrome.exe",
+    ]
+    edge_candidates = [
+        Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"),
+        Path("C:/Program Files/Microsoft/Edge/Application/msedge.exe"),
+    ]
+    groups = (
+        [("chrome", chrome_candidates), ("msedge", edge_candidates)]
         if browser in ("chrome", "auto")
-        else ("msedge", "chrome", None)
+        else [("msedge", edge_candidates), ("chrome", chrome_candidates)]
     )
-    for channel in channels:
+    for name, paths in groups:
+        for p in paths:
+            if p.is_file():
+                return name, p
+    raise RuntimeError("Could not find Chrome or Edge executable.")
+
+
+def pick_free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+def launch_browser(playwright, headless: bool, browser: str = "chrome"):
+    """Launch real Chrome/Edge without automation flags so Google OAuth works."""
+    PROFILE_DIR.mkdir(parents=True, exist_ok=True)
+    name, exe = find_browser_exe(browser)
+    port = pick_free_port()
+    cmd = [
+        str(exe),
+        f"--remote-debugging-port={port}",
+        f"--user-data-dir={PROFILE_DIR}",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--window-size=1280,900",
+    ]
+    if headless:
+        cmd.append("--headless=new")
+    cmd.append("https://www.linkedin.com/feed/")
+
+    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    cdp_url = f"http://127.0.0.1:{port}"
+    deadline = time.time() + 20.0
+    while time.time() < deadline:
         try:
-            kwargs = {
-                "user_data_dir": str(PROFILE_DIR),
-                "headless": headless,
-                "viewport": {"width": 1280, "height": 900},
-            }
-            if channel:
-                kwargs["channel"] = channel
-            ctx = playwright.chromium.launch_persistent_context(**kwargs)
-            print(f"Launched browser: {channel or 'chromium'}", flush=True)
-            return ctx
+            with urllib.request.urlopen(f"{cdp_url}/json/version", timeout=1.0) as r:
+                if r.status == 200:
+                    break
         except Exception:
-            continue
-    raise RuntimeError("Could not launch Chrome, Edge, or Chromium via Playwright.")
+            time.sleep(0.25)
+    else:
+        proc.terminate()
+        raise RuntimeError(f"{name} did not open CDP port {port} in time. Close any existing script browser window and retry.")
+
+    cdp_browser = playwright.chromium.connect_over_cdp(cdp_url)
+    ctx = cdp_browser.contexts[0]
+    print(f"Launched real {name} (CDP port {port})", flush=True)
+    return ctx, proc, cdp_browser
 
 
 def ensure_logged_in(page) -> None:
@@ -379,13 +425,13 @@ def main() -> int:
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
-        ctx = launch_browser(p, headless=args.headless, browser=args.browser)
+        ctx, proc, cdp_browser = launch_browser(p, headless=args.headless, browser=args.browser)
         try:
             page = ctx.pages[0] if ctx.pages else ctx.new_page()
             ensure_logged_in(page)
 
             for idx, (item, d_str, t_str) in enumerate(plan, 1):
-                print(f"\n[{idx}/{len(plan)}] Scheduling {item.label} -> {d_str} {t_str} ...")
+                print(f"\n[{idx}/{len(plan)}] Scheduling {item.label} -> {d_str} {t_str} ...", flush=True)
                 schedule_one_post(page, item, d_str, t_str)
                 state.setdefault("scheduled", {})[item.key] = {
                     "date": d_str,
@@ -394,14 +440,21 @@ def main() -> int:
                     "scheduled_at": datetime.now().isoformat(timespec="seconds"),
                 }
                 save_state(STATE_PATH, state)
-                print(f"  OK -> saved to {STATE_PATH.name}")
+                print(f"  OK -> saved to {STATE_PATH.name}", flush=True)
 
                 if idx < len(plan):
                     wait_s = random.uniform(args.delay_min, args.delay_max)
-                    print(f"  Waiting {wait_s:.1f}s before next post...")
+                    print(f"  Waiting {wait_s:.1f}s before next post...", flush=True)
                     time.sleep(wait_s)
         finally:
-            ctx.close()
+            try:
+                cdp_browser.close()
+            except Exception:
+                pass
+            try:
+                proc.terminate()
+            except Exception:
+                pass
 
     print(f"\nDone! Total scheduled in {STATE_PATH.name}: {len(state.get('scheduled', {}))}")
     return 0
