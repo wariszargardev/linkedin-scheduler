@@ -295,22 +295,30 @@ def launch_browser(playwright, headless: bool, browser: str = "chrome"):
     return ctx, proc, cdp_browser
 
 
+def goto_feed(page, force: bool = False) -> None:
+    if force or "/feed" not in page.url:
+        try:
+            page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=45000)
+        except Exception as exc:
+            if "interrupted by another navigation" not in str(exc):
+                raise
+    page.wait_for_timeout(2000)
+
+
 def ensure_logged_in(page) -> None:
-    page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=45000)
-    page.wait_for_timeout(2500)
+    goto_feed(page, force=False)
     if "/login" in page.url or "/uas/login" in page.url or "/checkpoint" in page.url:
         print("\n[LOGIN REQUIRED] Please sign in to LinkedIn in the Chrome window.", flush=True)
         sys.stdout.flush()
         input("Once your LinkedIn feed is loaded, press ENTER here to continue...")
-        page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=45000)
-        page.wait_for_timeout(2000)
+        goto_feed(page, force=False)
 
 
 def schedule_one_post(page, item: PostItem, date_yyyy_mm_dd: str, time_str: str) -> None:
     mm_dd_yyyy = datetime.strptime(date_yyyy_mm_dd, "%Y-%m-%d").strftime("%m/%d/%Y")
 
     # Always start from a clean feed so LinkedIn's SPA composer never stalls
-    page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=45000)
+    goto_feed(page, force=True)
     start_btn = page.get_by_role("button", name=re.compile(r"Start a post", re.I)).first
     start_btn.wait_for(state="visible", timeout=20000)
     start_btn.click()
@@ -350,9 +358,17 @@ def schedule_one_post(page, item: PostItem, date_yyyy_mm_dd: str, time_str: str)
 
     time_input = page.get_by_label(re.compile(r"^Time", re.I)).first
     time_input.click()
-    time_input.fill(time_str)
-    time_input.press("Tab")
-    page.wait_for_timeout(600)
+    opt = page.locator('[data-testid="time-picker-option"]').filter(
+        has_text=re.compile(rf"^\s*{re.escape(time_str)}\s*$", re.I)
+    ).first
+    try:
+        opt.wait_for(state="visible", timeout=3000)
+        opt.scroll_into_view_if_needed()
+        opt.click()
+    except Exception:
+        time_input.fill(time_str)
+        time_input.press("Escape")
+    page.wait_for_timeout(500)
 
     # Click Confirm
     confirm_btn = page.get_by_role("button", name=re.compile(r"^Confirm$", re.I)).first
