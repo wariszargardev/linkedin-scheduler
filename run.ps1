@@ -9,4 +9,5 @@ if (-not $uv) {
 if (-not $uv) {
     throw "uv.exe not found. Install uv or run with Python + playwright directly."
 }
+$env:PYTHONUNBUFFERED = "1"
 & $uv run --with playwright python $script @args

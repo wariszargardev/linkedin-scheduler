@@ -3,7 +3,7 @@
 Reads `day-*/post.md` (LinkedIn section) and `card.png` from `D:\Social Media\content-pack` and schedules them directly using LinkedIn's native scheduler at `11:00 AM` and `6:00 PM` (system local time, PKT).
 
 - **Zero AI tokens** when running.
-- **Persistent login:** Signs into LinkedIn once in `.edge-profile/`.
+- **Persistent login:** Signs into LinkedIn once in `.chrome-profile/` (uses Google Chrome by default; pass `--browser msedge` for Edge).
 - **Auto-resume & no duplicates:** Saves every scheduled post to `state.json` and `scheduled-log.csv`. Future runs automatically continue on the next open slot after your last scheduled post.
 
 ## Quick Commands (run from this folder)

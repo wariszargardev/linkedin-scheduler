@@ -31,7 +31,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_PACK_DIR = SCRIPT_DIR.parent
 STATE_PATH = SCRIPT_DIR / "state.json"
-PROFILE_DIR = SCRIPT_DIR / ".edge-profile"
+PROFILE_DIR = SCRIPT_DIR / ".chrome-profile"
 EXPORT_CSV = SCRIPT_DIR / "scheduled-log.csv"
 
 DAY_DIR_RE = re.compile(r"^day-(\d+)-")
@@ -225,9 +225,14 @@ def assign_slots(
     return assigned
 
 
-def launch_browser(playwright, headless: bool):
+def launch_browser(playwright, headless: bool, browser: str = "chrome"):
     PROFILE_DIR.mkdir(parents=True, exist_ok=True)
-    for channel in ("msedge", "chrome", None):
+    channels = (
+        ("chrome", "msedge", None)
+        if browser in ("chrome", "auto")
+        else ("msedge", "chrome", None)
+    )
+    for channel in channels:
         try:
             kwargs = {
                 "user_data_dir": str(PROFILE_DIR),
@@ -236,17 +241,20 @@ def launch_browser(playwright, headless: bool):
             }
             if channel:
                 kwargs["channel"] = channel
-            return playwright.chromium.launch_persistent_context(**kwargs)
+            ctx = playwright.chromium.launch_persistent_context(**kwargs)
+            print(f"Launched browser: {channel or 'chromium'}", flush=True)
+            return ctx
         except Exception:
             continue
-    raise RuntimeError("Could not launch Edge, Chrome, or Chromium via Playwright.")
+    raise RuntimeError("Could not launch Chrome, Edge, or Chromium via Playwright.")
 
 
 def ensure_logged_in(page) -> None:
     page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=45000)
     page.wait_for_timeout(2500)
     if "/login" in page.url or "/uas/login" in page.url or "/checkpoint" in page.url:
-        print("\n[LOGIN REQUIRED] Please sign in to LinkedIn in the browser window.")
+        print("\n[LOGIN REQUIRED] Please sign in to LinkedIn in the Chrome window.", flush=True)
+        sys.stdout.flush()
         input("Once your LinkedIn feed is loaded, press ENTER here to continue...")
         page.goto("https://www.linkedin.com/feed/", wait_until="domcontentloaded", timeout=45000)
         page.wait_for_timeout(2000)
@@ -331,6 +339,7 @@ def main() -> int:
     parser.add_argument("--delay-max", type=float, default=15.0)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true", help="Include posts already marked scheduled in state.json.")
+    parser.add_argument("--browser", choices=("chrome", "msedge", "auto"), default="chrome")
     parser.add_argument("--headless", action="store_true")
     args = parser.parse_args()
 
@@ -370,7 +379,7 @@ def main() -> int:
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
-        ctx = launch_browser(p, headless=args.headless)
+        ctx = launch_browser(p, headless=args.headless, browser=args.browser)
         try:
             page = ctx.pages[0] if ctx.pages else ctx.new_page()
             ensure_logged_in(page)

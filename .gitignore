@@ -1,5 +1,7 @@
 # Browser session & LinkedIn cookies (never commit!)
+.chrome-profile/
 .edge-profile/
+.browser-profile/
 
 # Python / uv artifacts
 __pycache__/
