@@ -5,6 +5,360 @@
       "time": "11:00 AM",
       "label": "day-12-vue-composables (main)",
       "scheduled_at": "2026-12-16T19:42:00"
+    },
+    "day-13-laravel-env-vs-config": {
+      "date": "2026-12-17",
+      "time": "6:00 PM",
+      "label": "day-13-laravel-env-vs-config (main)",
+      "scheduled_at": "2026-12-16T20:48:29"
+    },
+    "day-14-ai-skills": {
+      "date": "2026-12-18",
+      "time": "11:00 AM",
+      "label": "day-14-ai-skills (main)",
+      "scheduled_at": "2026-12-16T20:49:00"
+    },
+    "day-15-git-named-stash": {
+      "date": "2026-12-18",
+      "time": "6:00 PM",
+      "label": "day-15-git-named-stash (main)",
+      "scheduled_at": "2026-12-16T20:49:32"
+    },
+    "day-16-laravel-chunk-by-id": {
+      "date": "2026-12-19",
+      "time": "11:00 AM",
+      "label": "day-16-laravel-chunk-by-id (main)",
+      "scheduled_at": "2026-12-16T20:51:12"
+    },
+    "day-17-vue-v-for-key": {
+      "date": "2026-12-19",
+      "time": "6:00 PM",
+      "label": "day-17-vue-v-for-key (main)",
+      "scheduled_at": "2026-12-16T20:51:41"
+    },
+    "day-18-laravel-db-transactions": {
+      "date": "2026-12-20",
+      "time": "11:00 AM",
+      "label": "day-18-laravel-db-transactions (main)",
+      "scheduled_at": "2026-12-16T20:52:12"
+    },
+    "day-19-ai-hooks-guardrails": {
+      "date": "2026-12-20",
+      "time": "6:00 PM",
+      "label": "day-19-ai-hooks-guardrails (main)",
+      "scheduled_at": "2026-12-16T20:52:42"
+    },
+    "day-20-laravel-http-fake": {
+      "date": "2026-12-21",
+      "time": "11:00 AM",
+      "label": "day-20-laravel-http-fake (main)",
+      "scheduled_at": "2026-12-16T20:53:07"
+    },
+    "day-21-laravel-enum-casts": {
+      "date": "2026-12-21",
+      "time": "6:00 PM",
+      "label": "day-21-laravel-enum-casts (main)",
+      "scheduled_at": "2026-12-16T20:53:35"
+    },
+    "day-22-vue-lazy-loading": {
+      "date": "2026-12-22",
+      "time": "11:00 AM",
+      "label": "day-22-vue-lazy-loading (main)",
+      "scheduled_at": "2026-12-16T20:54:02"
+    },
+    "day-23-laravel-log-context": {
+      "date": "2026-12-22",
+      "time": "6:00 PM",
+      "label": "day-23-laravel-log-context (main)",
+      "scheduled_at": "2026-12-16T20:54:29"
+    },
+    "day-24-ai-subagents": {
+      "date": "2026-12-23",
+      "time": "11:00 AM",
+      "label": "day-24-ai-subagents (main)",
+      "scheduled_at": "2026-12-16T20:54:59"
+    },
+    "day-25-git-bisect": {
+      "date": "2026-12-23",
+      "time": "6:00 PM",
+      "label": "day-25-git-bisect (main)",
+      "scheduled_at": "2026-12-16T20:55:30"
+    },
+    "day-26-laravel-rate-limiting": {
+      "date": "2026-12-24",
+      "time": "11:00 AM",
+      "label": "day-26-laravel-rate-limiting (main)",
+      "scheduled_at": "2026-12-16T20:56:01"
+    },
+    "day-12-vue-composables/part-01-composable-accept-refs": {
+      "date": "2026-12-24",
+      "time": "6:00 PM",
+      "label": "day-12-vue-composables / part-01-composable-accept-refs",
+      "scheduled_at": "2026-12-16T20:56:32"
+    },
+    "day-13-laravel-env-vs-config/part-01-config-cache-deploy": {
+      "date": "2026-12-25",
+      "time": "11:00 AM",
+      "label": "day-13-laravel-env-vs-config / part-01-config-cache-deploy",
+      "scheduled_at": "2026-12-16T20:57:03"
+    },
+    "day-14-ai-skills/part-01-skill-description-triggers": {
+      "date": "2026-12-25",
+      "time": "6:00 PM",
+      "label": "day-14-ai-skills / part-01-skill-description-triggers",
+      "scheduled_at": "2026-12-16T20:57:38"
+    },
+    "day-15-git-named-stash/part-01-stash-untracked-files": {
+      "date": "2026-12-26",
+      "time": "11:00 AM",
+      "label": "day-15-git-named-stash / part-01-stash-untracked-files",
+      "scheduled_at": "2026-12-16T20:58:11"
+    },
+    "day-16-laravel-chunk-by-id/part-01-chunk-vs-chunkbyid": {
+      "date": "2026-12-26",
+      "time": "6:00 PM",
+      "label": "day-16-laravel-chunk-by-id / part-01-chunk-vs-chunkbyid",
+      "scheduled_at": "2026-12-16T20:58:42"
+    },
+    "day-17-vue-v-for-key/part-01-key-on-template-v-for": {
+      "date": "2026-12-27",
+      "time": "11:00 AM",
+      "label": "day-17-vue-v-for-key / part-01-key-on-template-v-for",
+      "scheduled_at": "2026-12-16T20:59:13"
+    },
+    "day-18-laravel-db-transactions/part-01-transaction-retry-attempts": {
+      "date": "2026-12-27",
+      "time": "6:00 PM",
+      "label": "day-18-laravel-db-transactions / part-01-transaction-retry-attempts",
+      "scheduled_at": "2026-12-16T20:59:47"
+    },
+    "day-19-ai-hooks-guardrails/part-01-hook-reads-json-stdin": {
+      "date": "2026-12-28",
+      "time": "11:00 AM",
+      "label": "day-19-ai-hooks-guardrails / part-01-hook-reads-json-stdin",
+      "scheduled_at": "2026-12-16T21:00:14"
+    },
+    "day-20-laravel-http-fake/part-01-http-fake-sequence": {
+      "date": "2026-12-28",
+      "time": "6:00 PM",
+      "label": "day-20-laravel-http-fake / part-01-http-fake-sequence",
+      "scheduled_at": "2026-12-16T21:00:46"
+    },
+    "day-21-laravel-enum-casts/part-01-enum-methods-label": {
+      "date": "2026-12-29",
+      "time": "11:00 AM",
+      "label": "day-21-laravel-enum-casts / part-01-enum-methods-label",
+      "scheduled_at": "2026-12-16T21:01:19"
+    },
+    "day-22-vue-lazy-loading/part-01-async-component-options": {
+      "date": "2026-12-29",
+      "time": "6:00 PM",
+      "label": "day-22-vue-lazy-loading / part-01-async-component-options",
+      "scheduled_at": "2026-12-16T21:01:51"
+    },
+    "day-23-laravel-log-context/part-01-dedicated-log-channel": {
+      "date": "2026-12-30",
+      "time": "11:00 AM",
+      "label": "day-23-laravel-log-context / part-01-dedicated-log-channel",
+      "scheduled_at": "2026-12-16T21:02:24"
+    },
+    "day-24-ai-subagents/part-01-clear-and-compact": {
+      "date": "2026-12-30",
+      "time": "6:00 PM",
+      "label": "day-24-ai-subagents / part-01-clear-and-compact",
+      "scheduled_at": "2026-12-16T21:02:58"
+    },
+    "day-25-git-bisect/part-01-bisect-one-line-skip": {
+      "date": "2026-12-31",
+      "time": "11:00 AM",
+      "label": "day-25-git-bisect / part-01-bisect-one-line-skip",
+      "scheduled_at": "2026-12-16T21:03:30"
+    },
+    "day-26-laravel-rate-limiting/part-01-limit-by-user-or-ip": {
+      "date": "2026-12-31",
+      "time": "6:00 PM",
+      "label": "day-26-laravel-rate-limiting / part-01-limit-by-user-or-ip",
+      "scheduled_at": "2026-12-16T21:04:04"
+    },
+    "day-12-vue-composables/part-02-composable-cleanup-listeners": {
+      "date": "2027-01-01",
+      "time": "11:00 AM",
+      "label": "day-12-vue-composables / part-02-composable-cleanup-listeners",
+      "scheduled_at": "2026-12-16T21:04:36"
+    },
+    "day-13-laravel-env-vs-config/part-02-env-types-defaults": {
+      "date": "2027-01-01",
+      "time": "6:00 PM",
+      "label": "day-13-laravel-env-vs-config / part-02-env-types-defaults",
+      "scheduled_at": "2026-12-16T21:05:06"
+    },
+    "day-14-ai-skills/part-02-skill-reference-files": {
+      "date": "2027-01-02",
+      "time": "11:00 AM",
+      "label": "day-14-ai-skills / part-02-skill-reference-files",
+      "scheduled_at": "2026-12-16T21:05:38"
+    },
+    "day-15-git-named-stash/part-02-stash-partial-paths": {
+      "date": "2027-01-02",
+      "time": "6:00 PM",
+      "label": "day-15-git-named-stash / part-02-stash-partial-paths",
+      "scheduled_at": "2026-12-16T21:06:07"
+    },
+    "day-16-laravel-chunk-by-id/part-02-lazy-by-id": {
+      "date": "2027-01-03",
+      "time": "11:00 AM",
+      "label": "day-16-laravel-chunk-by-id / part-02-lazy-by-id",
+      "scheduled_at": "2026-12-16T21:06:36"
+    },
+    "day-17-vue-v-for-key/part-02-key-resets-component": {
+      "date": "2027-01-03",
+      "time": "6:00 PM",
+      "label": "day-17-vue-v-for-key / part-02-key-resets-component",
+      "scheduled_at": "2026-12-16T21:07:08"
+    },
+    "day-18-laravel-db-transactions/part-02-after-commit-dispatch": {
+      "date": "2027-01-04",
+      "time": "11:00 AM",
+      "label": "day-18-laravel-db-transactions / part-02-after-commit-dispatch",
+      "scheduled_at": "2026-12-16T21:07:40"
+    },
+    "day-19-ai-hooks-guardrails/part-02-posttooluse-auto-format": {
+      "date": "2027-01-04",
+      "time": "6:00 PM",
+      "label": "day-19-ai-hooks-guardrails / part-02-posttooluse-auto-format",
+      "scheduled_at": "2026-12-16T21:08:09"
+    },
+    "day-20-laravel-http-fake/part-02-http-assert-sent-closure": {
+      "date": "2027-01-05",
+      "time": "11:00 AM",
+      "label": "day-20-laravel-http-fake / part-02-http-assert-sent-closure",
+      "scheduled_at": "2026-12-16T21:08:39"
+    },
+    "day-21-laravel-enum-casts/part-02-enum-validation-rule": {
+      "date": "2027-01-05",
+      "time": "6:00 PM",
+      "label": "day-21-laravel-enum-casts / part-02-enum-validation-rule",
+      "scheduled_at": "2026-12-16T21:09:09"
+    },
+    "day-22-vue-lazy-loading/part-02-lazy-load-when-visible": {
+      "date": "2027-01-06",
+      "time": "11:00 AM",
+      "label": "day-22-vue-lazy-loading / part-02-lazy-load-when-visible",
+      "scheduled_at": "2026-12-16T21:09:39"
+    },
+    "day-23-laravel-log-context/part-02-log-exception-context": {
+      "date": "2027-01-06",
+      "time": "6:00 PM",
+      "label": "day-23-laravel-log-context / part-02-log-exception-context",
+      "scheduled_at": "2026-12-16T21:10:12"
+    },
+    "day-24-ai-subagents/part-02-custom-subagent-file": {
+      "date": "2027-01-07",
+      "time": "11:00 AM",
+      "label": "day-24-ai-subagents / part-02-custom-subagent-file",
+      "scheduled_at": "2026-12-16T21:10:46"
+    },
+    "day-25-git-bisect/part-02-bisect-run-script": {
+      "date": "2027-01-07",
+      "time": "6:00 PM",
+      "label": "day-25-git-bisect / part-02-bisect-run-script",
+      "scheduled_at": "2026-12-16T21:11:19"
+    },
+    "day-26-laravel-rate-limiting/part-02-multiple-limits-array": {
+      "date": "2027-01-08",
+      "time": "11:00 AM",
+      "label": "day-26-laravel-rate-limiting / part-02-multiple-limits-array",
+      "scheduled_at": "2026-12-16T21:11:46"
+    },
+    "day-12-vue-composables/part-03-composable-shared-state": {
+      "date": "2027-01-08",
+      "time": "6:00 PM",
+      "label": "day-12-vue-composables / part-03-composable-shared-state",
+      "scheduled_at": "2026-12-16T21:12:19"
+    },
+    "day-13-laravel-env-vs-config/part-03-config-in-tests": {
+      "date": "2027-01-09",
+      "time": "11:00 AM",
+      "label": "day-13-laravel-env-vs-config / part-03-config-in-tests",
+      "scheduled_at": "2026-12-16T21:12:53"
+    },
+    "day-14-ai-skills/part-03-skill-personal-vs-project": {
+      "date": "2027-01-09",
+      "time": "6:00 PM",
+      "label": "day-14-ai-skills / part-03-skill-personal-vs-project",
+      "scheduled_at": "2026-12-16T21:13:22"
+    },
+    "day-15-git-named-stash/part-03-stash-pop-branch": {
+      "date": "2027-01-10",
+      "time": "11:00 AM",
+      "label": "day-15-git-named-stash / part-03-stash-pop-branch",
+      "scheduled_at": "2026-12-16T21:13:50"
+    },
+    "day-16-laravel-chunk-by-id/part-03-chunk-select-and-dispatch": {
+      "date": "2027-01-10",
+      "time": "6:00 PM",
+      "label": "day-16-laravel-chunk-by-id / part-03-chunk-select-and-dispatch",
+      "scheduled_at": "2026-12-16T21:14:23"
+    },
+    "day-17-vue-v-for-key/part-03-temp-ids-new-rows": {
+      "date": "2027-01-11",
+      "time": "11:00 AM",
+      "label": "day-17-vue-v-for-key / part-03-temp-ids-new-rows",
+      "scheduled_at": "2026-12-16T21:14:57"
+    },
+    "day-18-laravel-db-transactions/part-03-lock-for-update": {
+      "date": "2027-01-11",
+      "time": "6:00 PM",
+      "label": "day-18-laravel-db-transactions / part-03-lock-for-update",
+      "scheduled_at": "2026-12-17T11:56:06"
+    },
+    "day-19-ai-hooks-guardrails/part-03-stop-hook-run-tests": {
+      "date": "2027-01-12",
+      "time": "11:00 AM",
+      "label": "day-19-ai-hooks-guardrails / part-03-stop-hook-run-tests",
+      "scheduled_at": "2026-12-17T11:56:35"
+    },
+    "day-20-laravel-http-fake/part-03-prevent-stray-requests": {
+      "date": "2027-01-12",
+      "time": "6:00 PM",
+      "label": "day-20-laravel-http-fake / part-03-prevent-stray-requests",
+      "scheduled_at": "2026-12-17T11:57:02"
+    },
+    "day-21-laravel-enum-casts/part-03-enum-route-binding": {
+      "date": "2027-01-13",
+      "time": "11:00 AM",
+      "label": "day-21-laravel-enum-casts / part-03-enum-route-binding",
+      "scheduled_at": "2026-12-17T11:57:31"
+    },
+    "day-22-vue-lazy-loading/part-03-preload-on-hover": {
+      "date": "2027-01-13",
+      "time": "6:00 PM",
+      "label": "day-22-vue-lazy-loading / part-03-preload-on-hover",
+      "scheduled_at": "2026-12-17T11:57:58"
+    },
+    "day-23-laravel-log-context/part-03-context-facade-jobs": {
+      "date": "2027-01-14",
+      "time": "11:00 AM",
+      "label": "day-23-laravel-log-context / part-03-context-facade-jobs",
+      "scheduled_at": "2026-12-17T11:58:28"
+    },
+    "day-24-ai-subagents/part-03-handoff-notes-file": {
+      "date": "2027-01-14",
+      "time": "6:00 PM",
+      "label": "day-24-ai-subagents / part-03-handoff-notes-file",
+      "scheduled_at": "2026-12-17T11:59:00"
+    },
+    "day-25-git-bisect/part-03-bisect-log-replay": {
+      "date": "2027-01-15",
+      "time": "11:00 AM",
+      "label": "day-25-git-bisect / part-03-bisect-log-replay",
+      "scheduled_at": "2026-12-17T11:59:26"
+    },
+    "day-26-laravel-rate-limiting/part-03-rate-limiter-attempt": {
+      "date": "2027-01-15",
+      "time": "6:00 PM",
+      "label": "day-26-laravel-rate-limiting / part-03-rate-limiter-attempt",
+      "scheduled_at": "2026-12-17T11:59:57"
     }
   }
 }

@@ -23,19 +23,26 @@ Reads `day-*/post.md` (LinkedIn section) and `card.png` from `D:\Social Media\co
 .\run.ps1 --from-day 12 --to-day 26
 ```
 
-### 4. Future scheduling (e.g. 10 or 15 more days later!)
+### 4. Future scheduling (Day 27 onward / up to Day 200)
+LinkedIn's native scheduler accepts dates up to ~89 days ahead from today. Use `--max-ahead-days 88` so the script schedules everything currently allowed and stops safely before disabled dates:
+
 ```powershell
-# Automatically picks up right after your last scheduled date/time:
+# Export the full remaining plan to CSV without posting:
+.\run.ps1 --from-day 27 --to-day 200 --dry-run --export-plan full-plan.csv
+
+# Schedule everything within LinkedIn's ~88-day window (run again next month for the next batch):
+.\run.ps1 --from-day 27 --to-day 200 --max-ahead-days 88
+
+# Or schedule a fixed number of days (e.g., 10 or 15 days):
 .\run.ps1 --from-day 27 --days 10
 .\run.ps1 --from-day 27 --days 15
-
-# Or specify an explicit start date:
-.\run.ps1 --from-day 27 --days 10 --start-date 2027-01-16
 ```
 
 ## Useful Flags
 - `--from-day N` / `--to-day M`: Day folder range to include (default `--from-day 12`).
 - `--days K`: Cap by number of calendar days (`K * 2` posts).
+- `--max-ahead-days N` / `--until YYYY-MM-DD`: Cap slots within LinkedIn's ~89-day calendar window.
+- `--export-plan FILE`: Save the generated plan to a CSV file.
 - `--limit N`: Cap total posts in this run (good for batching 10–15 at a time).
 - `--times "11:00 AM,6:00 PM"`: Custom daily slots.
 - `--order wave|sequential`: `wave` (default) posts all main tips first, then `part-01`, `part-02`, `part-03`.

@@ -1,0 +1,61 @@
+key,date,time,label,scheduled_at
+day-12-vue-composables,2026-12-17,11:00 AM,day-12-vue-composables (main),2026-12-16T19:42:00
+day-13-laravel-env-vs-config,2026-12-17,6:00 PM,day-13-laravel-env-vs-config (main),2026-12-16T20:48:29
+day-14-ai-skills,2026-12-18,11:00 AM,day-14-ai-skills (main),2026-12-16T20:49:00
+day-15-git-named-stash,2026-12-18,6:00 PM,day-15-git-named-stash (main),2026-12-16T20:49:32
+day-16-laravel-chunk-by-id,2026-12-19,11:00 AM,day-16-laravel-chunk-by-id (main),2026-12-16T20:51:12
+day-17-vue-v-for-key,2026-12-19,6:00 PM,day-17-vue-v-for-key (main),2026-12-16T20:51:41
+day-18-laravel-db-transactions,2026-12-20,11:00 AM,day-18-laravel-db-transactions (main),2026-12-16T20:52:12
+day-19-ai-hooks-guardrails,2026-12-20,6:00 PM,day-19-ai-hooks-guardrails (main),2026-12-16T20:52:42
+day-20-laravel-http-fake,2026-12-21,11:00 AM,day-20-laravel-http-fake (main),2026-12-16T20:53:07
+day-21-laravel-enum-casts,2026-12-21,6:00 PM,day-21-laravel-enum-casts (main),2026-12-16T20:53:35
+day-22-vue-lazy-loading,2026-12-22,11:00 AM,day-22-vue-lazy-loading (main),2026-12-16T20:54:02
+day-23-laravel-log-context,2026-12-22,6:00 PM,day-23-laravel-log-context (main),2026-12-16T20:54:29
+day-24-ai-subagents,2026-12-23,11:00 AM,day-24-ai-subagents (main),2026-12-16T20:54:59
+day-25-git-bisect,2026-12-23,6:00 PM,day-25-git-bisect (main),2026-12-16T20:55:30
+day-26-laravel-rate-limiting,2026-12-24,11:00 AM,day-26-laravel-rate-limiting (main),2026-12-16T20:56:01
+day-12-vue-composables/part-01-composable-accept-refs,2026-12-24,6:00 PM,day-12-vue-composables / part-01-composable-accept-refs,2026-12-16T20:56:32
+day-13-laravel-env-vs-config/part-01-config-cache-deploy,2026-12-25,11:00 AM,day-13-laravel-env-vs-config / part-01-config-cache-deploy,2026-12-16T20:57:03
+day-14-ai-skills/part-01-skill-description-triggers,2026-12-25,6:00 PM,day-14-ai-skills / part-01-skill-description-triggers,2026-12-16T20:57:38
+day-15-git-named-stash/part-01-stash-untracked-files,2026-12-26,11:00 AM,day-15-git-named-stash / part-01-stash-untracked-files,2026-12-16T20:58:11
+day-16-laravel-chunk-by-id/part-01-chunk-vs-chunkbyid,2026-12-26,6:00 PM,day-16-laravel-chunk-by-id / part-01-chunk-vs-chunkbyid,2026-12-16T20:58:42
+day-17-vue-v-for-key/part-01-key-on-template-v-for,2026-12-27,11:00 AM,day-17-vue-v-for-key / part-01-key-on-template-v-for,2026-12-16T20:59:13
+day-18-laravel-db-transactions/part-01-transaction-retry-attempts,2026-12-27,6:00 PM,day-18-laravel-db-transactions / part-01-transaction-retry-attempts,2026-12-16T20:59:47
+day-19-ai-hooks-guardrails/part-01-hook-reads-json-stdin,2026-12-28,11:00 AM,day-19-ai-hooks-guardrails / part-01-hook-reads-json-stdin,2026-12-16T21:00:14
+day-20-laravel-http-fake/part-01-http-fake-sequence,2026-12-28,6:00 PM,day-20-laravel-http-fake / part-01-http-fake-sequence,2026-12-16T21:00:46
+day-21-laravel-enum-casts/part-01-enum-methods-label,2026-12-29,11:00 AM,day-21-laravel-enum-casts / part-01-enum-methods-label,2026-12-16T21:01:19
+day-22-vue-lazy-loading/part-01-async-component-options,2026-12-29,6:00 PM,day-22-vue-lazy-loading / part-01-async-component-options,2026-12-16T21:01:51
+day-23-laravel-log-context/part-01-dedicated-log-channel,2026-12-30,11:00 AM,day-23-laravel-log-context / part-01-dedicated-log-channel,2026-12-16T21:02:24
+day-24-ai-subagents/part-01-clear-and-compact,2026-12-30,6:00 PM,day-24-ai-subagents / part-01-clear-and-compact,2026-12-16T21:02:58
+day-25-git-bisect/part-01-bisect-one-line-skip,2026-12-31,11:00 AM,day-25-git-bisect / part-01-bisect-one-line-skip,2026-12-16T21:03:30
+day-26-laravel-rate-limiting/part-01-limit-by-user-or-ip,2026-12-31,6:00 PM,day-26-laravel-rate-limiting / part-01-limit-by-user-or-ip,2026-12-16T21:04:04
+day-12-vue-composables/part-02-composable-cleanup-listeners,2027-01-01,11:00 AM,day-12-vue-composables / part-02-composable-cleanup-listeners,2026-12-16T21:04:36
+day-13-laravel-env-vs-config/part-02-env-types-defaults,2027-01-01,6:00 PM,day-13-laravel-env-vs-config / part-02-env-types-defaults,2026-12-16T21:05:06
+day-14-ai-skills/part-02-skill-reference-files,2027-01-02,11:00 AM,day-14-ai-skills / part-02-skill-reference-files,2026-12-16T21:05:38
+day-15-git-named-stash/part-02-stash-partial-paths,2027-01-02,6:00 PM,day-15-git-named-stash / part-02-stash-partial-paths,2026-12-16T21:06:07
+day-16-laravel-chunk-by-id/part-02-lazy-by-id,2027-01-03,11:00 AM,day-16-laravel-chunk-by-id / part-02-lazy-by-id,2026-12-16T21:06:36
+day-17-vue-v-for-key/part-02-key-resets-component,2027-01-03,6:00 PM,day-17-vue-v-for-key / part-02-key-resets-component,2026-12-16T21:07:08
+day-18-laravel-db-transactions/part-02-after-commit-dispatch,2027-01-04,11:00 AM,day-18-laravel-db-transactions / part-02-after-commit-dispatch,2026-12-16T21:07:40
+day-19-ai-hooks-guardrails/part-02-posttooluse-auto-format,2027-01-04,6:00 PM,day-19-ai-hooks-guardrails / part-02-posttooluse-auto-format,2026-12-16T21:08:09
+day-20-laravel-http-fake/part-02-http-assert-sent-closure,2027-01-05,11:00 AM,day-20-laravel-http-fake / part-02-http-assert-sent-closure,2026-12-16T21:08:39
+day-21-laravel-enum-casts/part-02-enum-validation-rule,2027-01-05,6:00 PM,day-21-laravel-enum-casts / part-02-enum-validation-rule,2026-12-16T21:09:09
+day-22-vue-lazy-loading/part-02-lazy-load-when-visible,2027-01-06,11:00 AM,day-22-vue-lazy-loading / part-02-lazy-load-when-visible,2026-12-16T21:09:39
+day-23-laravel-log-context/part-02-log-exception-context,2027-01-06,6:00 PM,day-23-laravel-log-context / part-02-log-exception-context,2026-12-16T21:10:12
+day-24-ai-subagents/part-02-custom-subagent-file,2027-01-07,11:00 AM,day-24-ai-subagents / part-02-custom-subagent-file,2026-12-16T21:10:46
+day-25-git-bisect/part-02-bisect-run-script,2027-01-07,6:00 PM,day-25-git-bisect / part-02-bisect-run-script,2026-12-16T21:11:19
+day-26-laravel-rate-limiting/part-02-multiple-limits-array,2027-01-08,11:00 AM,day-26-laravel-rate-limiting / part-02-multiple-limits-array,2026-12-16T21:11:46
+day-12-vue-composables/part-03-composable-shared-state,2027-01-08,6:00 PM,day-12-vue-composables / part-03-composable-shared-state,2026-12-16T21:12:19
+day-13-laravel-env-vs-config/part-03-config-in-tests,2027-01-09,11:00 AM,day-13-laravel-env-vs-config / part-03-config-in-tests,2026-12-16T21:12:53
+day-14-ai-skills/part-03-skill-personal-vs-project,2027-01-09,6:00 PM,day-14-ai-skills / part-03-skill-personal-vs-project,2026-12-16T21:13:22
+day-15-git-named-stash/part-03-stash-pop-branch,2027-01-10,11:00 AM,day-15-git-named-stash / part-03-stash-pop-branch,2026-12-16T21:13:50
+day-16-laravel-chunk-by-id/part-03-chunk-select-and-dispatch,2027-01-10,6:00 PM,day-16-laravel-chunk-by-id / part-03-chunk-select-and-dispatch,2026-12-16T21:14:23
+day-17-vue-v-for-key/part-03-temp-ids-new-rows,2027-01-11,11:00 AM,day-17-vue-v-for-key / part-03-temp-ids-new-rows,2026-12-16T21:14:57
+day-18-laravel-db-transactions/part-03-lock-for-update,2027-01-11,6:00 PM,day-18-laravel-db-transactions / part-03-lock-for-update,2026-12-17T11:56:06
+day-19-ai-hooks-guardrails/part-03-stop-hook-run-tests,2027-01-12,11:00 AM,day-19-ai-hooks-guardrails / part-03-stop-hook-run-tests,2026-12-17T11:56:35
+day-20-laravel-http-fake/part-03-prevent-stray-requests,2027-01-12,6:00 PM,day-20-laravel-http-fake / part-03-prevent-stray-requests,2026-12-17T11:57:02
+day-21-laravel-enum-casts/part-03-enum-route-binding,2027-01-13,11:00 AM,day-21-laravel-enum-casts / part-03-enum-route-binding,2026-12-17T11:57:31
+day-22-vue-lazy-loading/part-03-preload-on-hover,2027-01-13,6:00 PM,day-22-vue-lazy-loading / part-03-preload-on-hover,2026-12-17T11:57:58
+day-23-laravel-log-context/part-03-context-facade-jobs,2027-01-14,11:00 AM,day-23-laravel-log-context / part-03-context-facade-jobs,2026-12-17T11:58:28
+day-24-ai-subagents/part-03-handoff-notes-file,2027-01-14,6:00 PM,day-24-ai-subagents / part-03-handoff-notes-file,2026-12-17T11:59:00
+day-25-git-bisect/part-03-bisect-log-replay,2027-01-15,11:00 AM,day-25-git-bisect / part-03-bisect-log-replay,2026-12-17T11:59:26
+day-26-laravel-rate-limiting/part-03-rate-limiter-attempt,2027-01-15,6:00 PM,day-26-laravel-rate-limiting / part-03-rate-limiter-attempt,2026-12-17T11:59:57

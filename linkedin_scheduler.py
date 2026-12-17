@@ -395,6 +395,9 @@ def main() -> int:
     parser.add_argument("--days", type=int, default=None, help="Number of calendar days to schedule (uses --times slots/day).")
     parser.add_argument("--limit", type=int, default=None, help="Max posts to schedule in this run.")
     parser.add_argument("--start-date", type=str, default=None, help="YYYY-MM-DD (default: auto-continue after last scheduled slot).")
+    parser.add_argument("--until", type=str, default=None, help="Stop before exceeding YYYY-MM-DD.")
+    parser.add_argument("--max-ahead-days", type=int, default=None, help="Cap slots to N days ahead from today (LinkedIn allows ~89).")
+    parser.add_argument("--export-plan", type=Path, default=None, help="Write planned schedule rows to a CSV file.")
     parser.add_argument("--times", type=str, default="11:00 AM,6:00 PM", help="Comma-separated times per day.")
     parser.add_argument("--order", choices=("wave", "sequential"), default="wave")
     parser.add_argument("--delay-min", type=float, default=8.0)
@@ -429,6 +432,42 @@ def main() -> int:
 
     start_date, start_idx = next_available_slot_start(state, args.start_date, times)
     plan = assign_slots(pending, start_date, start_idx, times)
+
+    cutoff_date: str | None = args.until
+    if args.max_ahead_days is not None:
+        max_dt = (datetime.now() + timedelta(days=args.max_ahead_days)).strftime("%Y-%m-%d")
+        cutoff_date = min(cutoff_date, max_dt) if cutoff_date else max_dt
+    if cutoff_date:
+        before_count = len(plan)
+        plan = [row for row in plan if row[1] <= cutoff_date]
+        deferred = before_count - len(plan)
+        if deferred:
+            print(f"Capped at {cutoff_date}: {len(plan)} posts in window, {deferred} deferred for later.")
+
+    if not plan:
+        print("No posts fall within the requested date window.")
+        return 0
+
+    if args.export_plan:
+        args.export_plan.parent.mkdir(parents=True, exist_ok=True)
+        with args.export_plan.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(
+                f,
+                fieldnames=["slot", "date", "time", "day_num", "key", "label", "text_chars", "card_path"],
+            )
+            writer.writeheader()
+            for idx, (item, d_str, t_str) in enumerate(plan, 1):
+                writer.writerow({
+                    "slot": idx,
+                    "date": d_str,
+                    "time": t_str,
+                    "day_num": item.day_num,
+                    "key": item.key,
+                    "label": item.label,
+                    "text_chars": len(item.text),
+                    "card_path": str(item.card_path),
+                })
+        print(f"Exported plan ({len(plan)} rows) -> {args.export_plan}")
 
     print(f"Planned {len(plan)} posts (order={args.order}, start={start_date.strftime('%Y-%m-%d')} {times[start_idx]}):")
     for idx, (item, d_str, t_str) in enumerate(plan, 1):
